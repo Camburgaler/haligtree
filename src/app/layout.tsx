@@ -6,11 +6,29 @@ import "./globals.css";
 import { NavLinks } from "./util/components/NavLinks";
 
 export const metadata: Metadata = {
-    title: "Haligtree",
+    metadataBase: new URL("https://haligtree.camburgaler.com"),
+    title: {
+        default: "Haligtree",
+        template: "%s - Haligtree",
+    },
     description: "Elden Ring Build Tools - Armor, Weapon and Class Optimizer",
     authors: { name: "Camburgaler", url: "https://github.com/Camburgaler" },
     icons: {
         icon: "/favicon.ico",
+    },
+    openGraph: {
+        title: "Haligtree",
+        description:
+            "Elden Ring Build Tools - Armor, Weapon and Class Optimizer",
+        url: "https://haligtree.camburgaler.com",
+        siteName: "Haligtree",
+        type: "website",
+    },
+    twitter: {
+        card: "summary",
+    },
+    alternates: {
+        canonical: "https://haligtree.camburgaler.com",
     },
 };
 

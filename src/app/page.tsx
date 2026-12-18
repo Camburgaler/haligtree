@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Elden Ring Build Tools",
+    description: "Create, view, and optimize builds for Elden Ring.",
+    alternates: {
+        canonical: "https://haligtree.camburgaler.com",
+    },
+};
+
 export default function Home() {
     return (
         <div>
