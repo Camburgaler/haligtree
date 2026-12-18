@@ -17,6 +17,7 @@ export function WeaponResultRow(props: {
         scalingDmg: AttackPowerTypeMap<number>;
     }>;
     rank: number;
+    onIgnore?: (weaponName: string) => void;
 }): JSX.Element {
     const [highlighted, setHighlighted] = useState(false);
 
@@ -37,6 +38,20 @@ export function WeaponResultRow(props: {
                 >
                     {props.weaponName}
                 </a>
+                {props.onIgnore ? (
+                    <button
+                        aria-label={"Ignore " + props.weaponName}
+                        title="Ignore this weapon"
+                        onClick={() => props.onIgnore?.(props.weaponName)}
+                        style={{
+                            minWidth: "24px",
+                            minHeight: "24px",
+                            marginLeft: "8px",
+                        }}
+                    >
+                        ✕
+                    </button>
+                ) : null}
             </td>
             <td>{Math.floor(props.max).toString()}</td>
             {INFUSION_IDS.filter((i) => i != "unique").map((infId) => (
