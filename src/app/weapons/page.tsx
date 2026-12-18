@@ -155,11 +155,7 @@ export default function WeaponsPage() {
     }
 
     function ignoreWeapon(weaponName: string): void {
-        setIgnoredWeapons(
-            ignoredWeapons.includes(weaponName)
-                ? ignoredWeapons
-                : [...ignoredWeapons, weaponName]
-        );
+        setIgnoredWeapons([...ignoredWeapons, weaponName]);
     }
 
     function unignoreWeapon(weaponName: string): void {
