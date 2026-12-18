@@ -940,36 +940,38 @@ export default function WeaponsPage() {
                             </div>
                         ))}
                         {ignoredWeapons.length ? (
-                            <hr />
-                            <div>
-                                <b>Ignored Weapons</b>
-                                <button
-                                    id="ignored-clear-all"
-                                    onClick={clearIgnoredWeapons}
-                                    style={{
-                                        minWidth: "24px",
-                                        minHeight: "24px",
-                                    }}
-                                >
-                                    Clear All
-                                </button>
-                            </div>
-                            {ignoredWeapons.map((weaponName) => (
-                                <div key={weaponName}>
+                            <>
+                                <hr />
+                                <div>
+                                    <b>Ignored Weapons</b>
                                     <button
-                                        title="Click to un-ignore"
-                                        onClick={() =>
-                                            unignoreWeapon(weaponName)
-                                        }
+                                        id="ignored-clear-all"
+                                        onClick={clearIgnoredWeapons}
                                         style={{
                                             minWidth: "24px",
                                             minHeight: "24px",
                                         }}
                                     >
-                                        {weaponName}
+                                        Clear All
                                     </button>
                                 </div>
-                            ))}
+                                {ignoredWeapons.map((weaponName) => (
+                                    <div key={weaponName}>
+                                        <button
+                                            title="Click to un-ignore"
+                                            onClick={() =>
+                                                unignoreWeapon(weaponName)
+                                            }
+                                            style={{
+                                                minWidth: "24px",
+                                                minHeight: "24px",
+                                            }}
+                                        >
+                                            {weaponName}
+                                        </button>
+                                    </div>
+                                ))}
+                            </>
                         ) : null}
                     </article>
                     {/* <!-- results --> */}
