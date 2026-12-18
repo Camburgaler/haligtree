@@ -1,0 +1,60 @@
+name: Debug CI output
+
+permissions:
+    contents: read
+    pull-requests: write
+
+on:
+    push:
+        branches:
+            - "ignored-weapons"
+
+jobs:
+    debug:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+                  cache: "npm"
+
+            - name: Install dependencies
+              run: npm install
+
+            - name: Run unit tests
+              run: npm test 2>&1 | tail -n 260 > jest-output.txt
+
+            - name: Build application
+              run: npx next build 2>&1 | tail -n 160 > build-output.txt
+
+            - name: Comment outputs on pull request
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const fs = require("fs");
+                      const jestOut = fs.readFileSync("jest-output.txt", "utf8");
+                      const buildOut = fs.readFileSync("build-output.txt", "utf8");
+                      const body = [
+                          "### Debug CI output",
+                          "",
+                          "#### npm test (tail)",
+                          "```",
+                          jestOut.slice(-5200),
+                          "```",
+                          "",
+                          "#### next build (tail)",
+                          "```",
+                          buildOut.slice(-3200),
+                          "```",
+                      ].join("\n");
+                      await github.rest.issues.createComment({
+                          owner: context.repo.owner,
+                          repo: context.repo.repo,
+                          issue_number: 188,
+                          body: body,
+                      });
