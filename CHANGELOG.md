@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - robots.ts pointed crawlers at /sitemap.ts instead of the served /sitemap.xml
 
-## [2.15.0] - TBD
+## [2.15.0] - 2026-12-19
 
 ### Added
 
