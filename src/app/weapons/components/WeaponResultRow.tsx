@@ -40,16 +40,20 @@ export function WeaponResultRow(props: {
                 </a>
                 {props.onIgnore ? (
                     <button
+                        name="ignore-button"
                         aria-label={"Ignore " + props.weaponName}
                         title="Ignore this weapon"
                         onClick={() => props.onIgnore?.(props.weaponName)}
                         style={{
+                            marginLeft: "5px",
+                            backgroundColor: "transparent",
+                            border: "none",
                             minWidth: "24px",
                             minHeight: "24px",
-                            marginLeft: "8px",
                         }}
                     >
-                        ✕
+                        {" "}
+                        ❌
                     </button>
                 ) : null}
             </td>
