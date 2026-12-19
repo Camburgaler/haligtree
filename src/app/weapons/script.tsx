@@ -577,12 +577,15 @@ function filterWeapons(
     allowSplitDamage: boolean,
     attackPowerTypesInclude: boolean,
     attackPowerTypeMode: string,
-    attackPowerTypes: AttackPowerTypeMap<boolean>
+    attackPowerTypes: AttackPowerTypeMap<boolean>,
+    ignoredWeapons: string[]
 ): Weapon[] {
     return WEAPONS.filter((weapon) => {
         // filter out weapons that don't fit the current parameters
         return (
             checkStatRequirementsMet(weapon, stats, twoHanded, requireStats) &&
+            // and if the weapon has not been ignored
+            !ignoredWeapons.includes(weapon.name) &&
             // and if the weapon's category is allowed
             categories[weapon.category] &&
             // and if the weapon's infusion is allowed
@@ -617,7 +620,8 @@ export function mapWeapons(
     attackPowerTypeMode: string,
     attackPowerTypes: AttackPowerTypeMap<boolean>,
     reinforced: boolean,
-    considerStatusEffects: boolean
+    considerStatusEffects: boolean,
+    ignoredWeapons: string[] = []
 ): WeaponResult[] {
     return filterWeapons(
         stats,
@@ -629,7 +633,8 @@ export function mapWeapons(
         allowSplitDamage,
         attackPowerTypesInclude,
         attackPowerTypeMode,
-        attackPowerTypes
+        attackPowerTypes,
+        ignoredWeapons
     ).map((weapon) => {
         // calculate attack ratings for every allowed infusion as well as the maximum damage of any infusion
         let result: WeaponResult = { ...DEFAULT_WEAPON_RESULT };
@@ -743,7 +748,8 @@ function sortResults(
 
 export function mapResults(
     results: WeaponResult[],
-    sortBy: SortByWeapon
+    sortBy: SortByWeapon,
+    onIgnore?: (weaponName: string) => void
 ): JSX.Element[] {
     return sortResults(results, sortBy).map((weaponResult, i) => (
         <WeaponResultRow
@@ -753,6 +759,7 @@ export function mapResults(
             max={weaponResult.max}
             arBreakdown={weaponResult.arBreakdown}
             rank={i + 1}
+            onIgnore={onIgnore}
         />
     ));
 }

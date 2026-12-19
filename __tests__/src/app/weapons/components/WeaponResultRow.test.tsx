@@ -203,3 +203,51 @@ describe("WeaponResultRow", () => {
         expect(document.getElementsByTagName("td")[3].textContent).toBe("-");
     });
 });
+
+
+describe("WeaponResultRow ignore", () => {
+    test("renders an ignore button that fires onIgnore", () => {
+        const onIgnore = jest.fn();
+
+        render(
+            <table>
+                <tbody>
+                    <WeaponResultRow
+                        weaponName="Test"
+                        attackRatings={{ ...DEFAULT_INFUSION_MAP_NUMBER }}
+                        max={0}
+                        arBreakdown={arBreakdown}
+                        rank={0}
+                        onIgnore={onIgnore}
+                    />
+                </tbody>
+            </table>
+        );
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Ignore Test" })
+        );
+
+        expect(onIgnore).toHaveBeenCalledWith("Test");
+    });
+
+    test("renders no ignore button without onIgnore", () => {
+        render(
+            <table>
+                <tbody>
+                    <WeaponResultRow
+                        weaponName="Test"
+                        attackRatings={{ ...DEFAULT_INFUSION_MAP_NUMBER }}
+                        max={0}
+                        arBreakdown={arBreakdown}
+                        rank={0}
+                    />
+                </tbody>
+            </table>
+        );
+
+        expect(
+            screen.queryByRole("button", { name: "Ignore Test" })
+        ).toBeNull();
+    });
+});

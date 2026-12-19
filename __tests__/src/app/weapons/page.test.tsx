@@ -667,3 +667,139 @@ describe("Weapons Page", () => {
         }
     });
 });
+
+
+describe("Weapons Page ignored weapons", () => {
+    test("ignores a weapon", () => {
+        localStorage.clear();
+        render(<WeaponsPage />);
+
+        const initialRows = screen.getAllByRole("row").length;
+
+        const ignoreButton = screen.getAllByRole("button", {
+            name: /^Ignore /,
+        })[0] as HTMLButtonElement;
+        const weaponName = ignoreButton
+            .getAttribute("aria-label")!
+            .slice("Ignore ".length);
+
+        act(() => {
+            ignoreButton.click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
+
+        expect(document.getElementById("ignored-clear-all")).not.toBeNull();
+
+        expect(
+            screen.getByRole("button", {
+                name: "Restore " + weaponName,
+            })
+        ).toBeInTheDocument();
+
+        expect(localStorage.getItem("localIgnoredWeapons")).toBe(
+            JSON.stringify([weaponName])
+        );
+    });
+
+    test("un-ignores a weapon", () => {
+        localStorage.clear();
+        render(<WeaponsPage />);
+
+        const initialRows = screen.getAllByRole("row").length;
+
+        const ignoreButton = screen.getAllByRole("button", {
+            name: /^Ignore /,
+        })[0] as HTMLButtonElement;
+        const weaponName = ignoreButton
+            .getAttribute("aria-label")!
+            .slice("Ignore ".length);
+
+        act(() => {
+            ignoreButton.click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
+
+        act(() => {
+            screen
+                .getByRole("button", { name: "Restore " + weaponName })
+                .click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows);
+
+        expect(
+            screen.queryByRole("button", {
+                name: "Restore " + weaponName,
+            })
+        ).toBeNull();
+
+        expect(document.getElementById("ignored-clear-all")).toBeNull();
+    });
+
+    test("clears all ignored weapons", () => {
+        localStorage.clear();
+        render(<WeaponsPage />);
+
+        const initialRows = screen.getAllByRole("row").length;
+
+        const ignoreButton = screen.getAllByRole("button", {
+            name: /^Ignore /,
+        })[0] as HTMLButtonElement;
+
+        act(() => {
+            ignoreButton.click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
+
+        act(() => {
+            (
+                document.getElementById(
+                    "ignored-clear-all"
+                ) as HTMLButtonElement
+            ).click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows);
+
+        expect(document.getElementById("ignored-clear-all")).toBeNull();
+    });
+
+    test("loads ignored weapons from local storage", () => {
+        localStorage.clear();
+        const { unmount } = render(<WeaponsPage />);
+
+        const initialRows = screen.getAllByRole("row").length;
+
+        const ignoreButton = screen.getAllByRole("button", {
+            name: /^Ignore /,
+        })[0] as HTMLButtonElement;
+        const weaponName = ignoreButton
+            .getAttribute("aria-label")!
+            .slice("Ignore ".length);
+
+        act(() => {
+            ignoreButton.click();
+        });
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
+
+        unmount();
+
+        render(<WeaponsPage />);
+
+        expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
+
+        expect(
+            screen.getByRole("button", {
+                name: "Restore " + weaponName,
+            })
+        ).toBeInTheDocument();
+
+        expect(localStorage.getItem("localIgnoredWeapons")).toBe(
+            JSON.stringify([weaponName])
+        );
+    });
+});

@@ -12,7 +12,7 @@ import {
     SortByWeapon,
     WeaponResult,
 } from "@/app/weapons/script";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 const stats = {
     STR: 10,
@@ -657,5 +657,129 @@ describe("Weapon Script", () => {
         expect(data[2].textContent).toBe("10");
         expect(data[3].textContent).toBe("10");
         expect(data[4].textContent).toBe("-");
+    });
+});
+
+
+describe("Weapon Script ignored weapons", () => {
+    test("mapWeapons excludes ignored weapons", () => {
+        const baseline = mapWeapons(
+            stats,
+            twoHanded,
+            requireStats,
+            categories,
+            infusions,
+            buffableOnly,
+            allowSplitDamage,
+            attackPowerTypesInclude,
+            attackPowerTypeMode,
+            attackPowerTypes,
+            reinforced,
+            considerStatusEffects
+        );
+
+        const ignored = [
+            baseline[0].weaponName,
+            baseline[1].weaponName,
+        ];
+
+        const result = mapWeapons(
+            stats,
+            twoHanded,
+            requireStats,
+            categories,
+            infusions,
+            buffableOnly,
+            allowSplitDamage,
+            attackPowerTypesInclude,
+            attackPowerTypeMode,
+            attackPowerTypes,
+            reinforced,
+            considerStatusEffects,
+            ignored
+        );
+
+        expect(result.length).toBe(baseline.length - ignored.length);
+
+        const names = result.map(
+            (weaponResult) => weaponResult.weaponName
+        );
+
+        ignored.forEach((name) => {
+            expect(names).not.toContain(name);
+        });
+    });
+
+    test("mapWeapons with an empty ignored list matches default behavior", () => {
+        const withDefault = mapWeapons(
+            stats,
+            twoHanded,
+            requireStats,
+            categories,
+            infusions,
+            buffableOnly,
+            allowSplitDamage,
+            attackPowerTypesInclude,
+            attackPowerTypeMode,
+            attackPowerTypes,
+            reinforced,
+            considerStatusEffects
+        );
+
+        const withEmpty = mapWeapons(
+            stats,
+            twoHanded,
+            requireStats,
+            categories,
+            infusions,
+            buffableOnly,
+            allowSplitDamage,
+            attackPowerTypesInclude,
+            attackPowerTypeMode,
+            attackPowerTypes,
+            reinforced,
+            considerStatusEffects,
+            []
+        );
+
+        expect(withEmpty.length).toBe(withDefault.length);
+    });
+
+    test("mapResults forwards onIgnore", () => {
+        const results = mapWeapons(
+            stats,
+            twoHanded,
+            requireStats,
+            categories,
+            infusions,
+            buffableOnly,
+            allowSplitDamage,
+            attackPowerTypesInclude,
+            attackPowerTypeMode,
+            attackPowerTypes,
+            reinforced,
+            considerStatusEffects
+        );
+        const onIgnore = jest.fn();
+
+        render(
+            <table>
+                <tbody>
+                    {mapResults(
+                        results,
+                        { column: "max", desc: true },
+                        onIgnore
+                    )}
+                </tbody>
+            </table>
+        );
+
+        fireEvent.click(
+            screen.getByRole("button", {
+                name: "Ignore " + results[0].weaponName,
+            })
+        );
+
+        expect(onIgnore).toHaveBeenCalledWith(results[0].weaponName);
     });
 });

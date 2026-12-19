@@ -79,6 +79,7 @@ export default function WeaponsPage() {
         column: "max",
         desc: true,
     });
+    const [ignoredWeapons, setIgnoredWeapons] = useState<string[]>([]);
     const [categories, setCategories] = useState<CategoryMap<boolean>>({
         dagger: true,
         "straight-sword": true,
@@ -151,6 +152,22 @@ export default function WeaponsPage() {
             ...attackPowerTypes,
             [id]: state,
         });
+    }
+
+    function ignoreWeapon(weaponName: string): void {
+        setIgnoredWeapons([...ignoredWeapons, weaponName]);
+    }
+
+    function unignoreWeapon(weaponName: string): void {
+        setIgnoredWeapons(
+            ignoredWeapons.filter(
+                (ignoredName) => ignoredName !== weaponName
+            )
+        );
+    }
+
+    function clearIgnoredWeapons(): void {
+        setIgnoredWeapons([]);
     }
 
     function setAllInfusions(state: boolean): void {
@@ -422,6 +439,13 @@ export default function WeaponsPage() {
         if (localCategories) {
             setCategories(JSON.parse(localCategories));
         }
+
+        const localIgnoredWeapons = localStorage.getItem(
+            "localIgnoredWeapons"
+        );
+        if (localIgnoredWeapons) {
+            setIgnoredWeapons(JSON.parse(localIgnoredWeapons));
+        }
     }, []);
 
     useEffect(() => {
@@ -484,6 +508,13 @@ export default function WeaponsPage() {
         localStorage.setItem("localCategories", JSON.stringify(categories));
     }, [categories]);
 
+    useEffect(() => {
+        localStorage.setItem(
+            "localIgnoredWeapons",
+            JSON.stringify(ignoredWeapons)
+        );
+    }, [ignoredWeapons]);
+
     // EFFECTS
     useEffect(() => {
         let filtered = mapWeapons(
@@ -498,7 +529,8 @@ export default function WeaponsPage() {
             attackPowerTypeMode,
             attackPowerTypes,
             reinforced,
-            considerStatusEffects
+            considerStatusEffects,
+            ignoredWeapons
         );
         filtered.forEach((weapon) => {
             if (weapon.max == 0) {
@@ -520,6 +552,7 @@ export default function WeaponsPage() {
         attackPowerTypeMode,
         attackPowerTypes,
         considerStatusEffects,
+        ignoredWeapons,
     ]);
 
     // RENDER
@@ -906,6 +939,59 @@ export default function WeaponsPage() {
                                 </span>
                             </div>
                         ))}
+                        {ignoredWeapons.length ? (
+                            <>
+                                <hr />
+                                <div>
+                                    <b>Ignored Weapons</b>
+                                    <button
+                                        id="ignored-clear-all"
+                                        onClick={clearIgnoredWeapons}
+                                        style={{
+                                            minHeight: "24px",
+                                            minWidth: "24px",
+                                        }}
+                                    >
+                                        Restore All
+                                    </button>
+                                </div>
+                                                                <div>
+    <ul
+    id="ignored-items"
+    style={{ listStyle: "none" }}
+>
+                                        {ignoredWeapons.map((weaponName) => (
+                                            <li
+                                                key={weaponName}
+                                                style={{ display: "flex" }}
+                                            >
+                                                {weaponName}
+                                                <button
+                                                    aria-label={
+                                                        "Restore " + weaponName
+                                                    }
+                                                    onClick={() =>
+                                                        unignoreWeapon(weaponName)
+                                                    }
+                                                    style={{
+                                                        color: "var(--contrast)",
+                                                        backgroundColor:
+                                                            "var(--accent)",
+                                                        minWidth: "24px",
+                                                        minHeight: "24px",
+                                                        border: "none",
+                                                        borderRadius: "3px",
+                                                    }}
+                                                >
+                                                    {" "}
+                                                    →
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </>
+                        ) : null}
                     </article>
                     {/* <!-- results --> */}
                     <article style={{ flexBasis: "60%" }}>
@@ -994,7 +1080,7 @@ export default function WeaponsPage() {
                                     style={{ minHeight: "100%" }}
                                 >
                                     {results.length
-                                        ? mapResults(results, sortBy)
+                                        ? mapResults(results, sortBy, ignoreWeapon)
                                         : // preload 20 skeleton rows
                                           Array(20)
                                               .fill(0)
