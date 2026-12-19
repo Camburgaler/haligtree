@@ -692,7 +692,9 @@ describe("Weapons Page ignored weapons", () => {
         expect(document.getElementById("ignored-clear-all")).not.toBeNull();
 
         expect(
-            screen.getByRole("button", { name: weaponName })
+            screen.getByRole("button", {
+                name: "Restore " + weaponName,
+            })
         ).toBeInTheDocument();
 
         expect(localStorage.getItem("localIgnoredWeapons")).toBe(
@@ -720,13 +722,17 @@ describe("Weapons Page ignored weapons", () => {
         expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
 
         act(() => {
-            screen.getByRole("button", { name: weaponName }).click();
+            screen
+                .getByRole("button", { name: "Restore " + weaponName })
+                .click();
         });
 
         expect(screen.getAllByRole("row").length).toBe(initialRows);
 
         expect(
-            screen.queryByRole("button", { name: weaponName })
+            screen.queryByRole("button", {
+                name: "Restore " + weaponName,
+            })
         ).toBeNull();
 
         expect(document.getElementById("ignored-clear-all")).toBeNull();
@@ -787,7 +793,9 @@ describe("Weapons Page ignored weapons", () => {
         expect(screen.getAllByRole("row").length).toBe(initialRows - 1);
 
         expect(
-            screen.getByRole("button", { name: weaponName })
+            screen.getByRole("button", {
+                name: "Restore " + weaponName,
+            })
         ).toBeInTheDocument();
 
         expect(localStorage.getItem("localIgnoredWeapons")).toBe(

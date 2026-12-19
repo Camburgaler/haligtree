@@ -948,29 +948,43 @@ export default function WeaponsPage() {
                                         id="ignored-clear-all"
                                         onClick={clearIgnoredWeapons}
                                         style={{
-                                            minWidth: "24px",
                                             minHeight: "24px",
+                                            minWidth: "24px",
                                         }}
                                     >
-                                        Clear All
+                                        Restore All
                                     </button>
                                 </div>
-                                {ignoredWeapons.map((weaponName) => (
-                                    <div key={weaponName}>
-                                        <button
-                                            title="Click to un-ignore"
-                                            onClick={() =>
-                                                unignoreWeapon(weaponName)
-                                            }
-                                            style={{
-                                                minWidth: "24px",
-                                                minHeight: "24px",
-                                            }}
+                                <ul id="ignored-items" style={{ listStyle: "none" }}>
+                                    {ignoredWeapons.map((weaponName) => (
+                                        <li
+                                            key={weaponName}
+                                            style={{ display: "flex" }}
                                         >
                                             {weaponName}
-                                        </button>
-                                    </div>
-                                ))}
+                                            <button
+                                                aria-label={
+                                                    "Restore " + weaponName
+                                                }
+                                                onClick={() =>
+                                                    unignoreWeapon(weaponName)
+                                                }
+                                                style={{
+                                                    color: "var(--contrast)",
+                                                    backgroundColor:
+                                                        "var(--accent)",
+                                                    minWidth: "24px",
+                                                    minHeight: "24px",
+                                                    border: "none",
+                                                    borderRadius: "3px",
+                                                }}
+                                            >
+                                                {" "}
+                                                →
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
                             </>
                         ) : null}
                     </article>

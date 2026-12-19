@@ -5,11 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.14.0] - 2026-12-19
 
 ### Added
 
-- Ignored weapons on the Weapons page: hide any weapon from the results with an ignore button on its row, and manage ignored weapons at the bottom of the parameters panel
+- Per-page titles, descriptions, and canonical URLs through route layouts
+- Open Graph and Twitter card metadata
+
+### Fixed
+
+- robots.ts pointed crawlers at /sitemap.ts instead of the served /sitemap.xml
+
+## [2.15.0] - TBD
+
+### Added
+
+- Ignored weapons on the Weapons page: hide any weapon from the results with
+  an ignore button on its row, and manage ignored weapons at the bottom of
+  the parameters panel
 
 ## [2.13.0] - 2026-08-27
 
