@@ -955,36 +955,41 @@ export default function WeaponsPage() {
                                         Restore All
                                     </button>
                                 </div>
-                                <ul id="ignored-items" style={{ listStyle: "none" }}>
-                                    {ignoredWeapons.map((weaponName) => (
-                                        <li
-                                            key={weaponName}
-                                            style={{ display: "flex" }}
-                                        >
-                                            {weaponName}
-                                            <button
-                                                aria-label={
-                                                    "Restore " + weaponName
-                                                }
-                                                onClick={() =>
-                                                    unignoreWeapon(weaponName)
-                                                }
-                                                style={{
-                                                    color: "var(--contrast)",
-                                                    backgroundColor:
-                                                        "var(--accent)",
-                                                    minWidth: "24px",
-                                                    minHeight: "24px",
-                                                    border: "none",
-                                                    borderRadius: "3px",
-                                                }}
+                                                                <div>
+    <ul
+    id="ignored-items"
+    style={{ listStyle: "none" }}
+>
+                                        {ignoredWeapons.map((weaponName) => (
+                                            <li
+                                                key={weaponName}
+                                                style={{ display: "flex" }}
                                             >
-                                                {" "}
-                                                →
-                                            </button>
-                                        </li>
-                                    ))}
-                                </ul>
+                                                {weaponName}
+                                                <button
+                                                    aria-label={
+                                                        "Restore " + weaponName
+                                                    }
+                                                    onClick={() =>
+                                                        unignoreWeapon(weaponName)
+                                                    }
+                                                    style={{
+                                                        color: "var(--contrast)",
+                                                        backgroundColor:
+                                                            "var(--accent)",
+                                                        minWidth: "24px",
+                                                        minHeight: "24px",
+                                                        border: "none",
+                                                        borderRadius: "3px",
+                                                    }}
+                                                >
+                                                    {" "}
+                                                    →
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             </>
                         ) : null}
                     </article>
